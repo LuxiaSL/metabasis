@@ -113,18 +113,22 @@ run in a pre-statement that is not yet published in this repository (sha256
 
 Contrast vectors carried from Qwen2.5-3B into five 7–16B targets move visible behavior for
 language and sentiment. Refusal stays flat, and the readout for it is still being checked.
-The rate at which a transported language vector makes a model write French tracks map
-alignment in rank order:
+For language, the table gives the transported vector's effect at dose +0.3 as a share of the
+target's own vector, with P(French) averaged over all 80 generations:
 
-| map alignment (cos) | transported / native effect |
-|---|---|
-| .188 | 0.00 |
-| .532 | 0.28 |
-| .564 | 0.98 |
-| .568 | 1.00 |
-| .650 | 1.02 |
+| target | map alignment (cos) | transported / native effect |
+|---|---|---|
+| Phi-4 | .188 | 0.00 |
+| DeepSeek-V2-Lite | .532 | 0.07 |
+| OLMo-2-7B | .564 | 0.69 |
+| Mistral-7B-v0.3 | .568 | 0.29 |
+| Qwen2.5-7B | .650 | 0.65 |
 
-That is five points, so read it as texture, not a law.
+At the lowest alignment nothing transfers. Above .5 the targets move by widely different
+amounts, from 0.07 to 0.69, and not in rank order. The vector pushes a target off English
+more than into French specifically: many transported generations score as neither English
+nor French. By a stopword count most of Qwen2.5-7B's are Spanish, and its own vector writes
+Chinese about as often as French. That is five points, so read it as texture, not a law.
 
 At Llama-3.1-70B the two axes behave differently:
 
